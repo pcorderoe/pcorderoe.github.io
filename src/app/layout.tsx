@@ -2,21 +2,17 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 
-const geistSans = localFont({
-  src: "./fonts/GeistVF.woff",
-  variable: "--font-geist-sans",
+const archivo = localFont({
+  src: "./fonts/ArchivoVF.woff2",
+  variable: "--font-archivo",
   weight: "100 900",
-});
-const geistMono = localFont({
-  src: "./fonts/GeistMonoVF.woff",
-  variable: "--font-geist-mono",
-  weight: "100 900",
+  display: "swap",
 });
 
-const siteUrl = "https://pcorderoe.github.io";
-const title = "Patricio Cordero — Tech Lead & Full-Stack Engineer";
+const siteUrl = "https://espejozen.cl";
+const title = "Patricio Cordero, Tech Lead and Senior Software Engineer";
 const description =
-  "Patricio Cordero, Tech Lead and Full-Stack Engineer based in Concepción, Chile. 14+ years building products end to end and leading engineering teams.";
+  "I turn complex problems into reliable software. Tech Lead and Senior Software Engineer in Concepción, Chile, with 15 years building software.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -28,7 +24,7 @@ export const metadata: Metadata = {
   keywords: [
     "Patricio Cordero",
     "Tech Lead",
-    "Full-Stack Engineer",
+    "Senior Software Engineer",
     "Software Engineer",
     "TypeScript",
     "Node.js",
@@ -65,7 +61,11 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: "/favicon.ico",
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: "/apple-touch-icon.png",
   },
 };
 
@@ -77,7 +77,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={archivo.variable}
       >
         {children}
       </body>

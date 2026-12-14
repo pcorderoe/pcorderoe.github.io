@@ -1,180 +1,184 @@
-const experience = [
-  {
-    role: "Tech Lead",
-    note: "prev. Full-Stack Engineer",
-    company: "easycancha",
-    href: "https://easycancha.com",
-    period: "2021 — Present",
-  },
-  {
-    role: "Software Engineer",
-    company: "Tecnigen",
-    period: "2017 — 2021",
-  },
-  {
-    role: "Full-Stack Developer",
-    company: "International Quality Systems",
-    period: "2016 — 2017",
-  },
-  {
-    role: "Web Developer & IT Lead",
-    note: "various roles",
-    company: "Earlier",
-    period: "2005 — 2016",
-  },
+import Image from "next/image";
+import AskDemo from "./ask-demo";
+import LocalTime from "./local-time";
+import Logo from "./logo";
+
+const EMAIL = "patricio@espejozen.cl";
+const LINKEDIN = "https://www.linkedin.com/in/patriciocorderoespejo/";
+const GITHUB = "https://github.com/pcorderoe";
+
+const ROLES = [
+  { when: "2011 to 2013", title: "Project Lead", org: "Aeurus, Mandril" },
+  { when: "2013 to 2016", title: "IT Coordinator", org: "Grupo MCV, Derecho a Saber" },
+  { when: "2016 to 2017", title: "Fullstack Developer", org: "International Quality Systems" },
+  { when: "2017 to 2021", title: "Software Engineer", org: "Tecnigen, healthcare" },
+  { when: "2021 to today", title: "Tech Lead", org: "easycancha", current: true },
 ];
 
-const stack = [
-  "TypeScript",
-  "Node.js",
-  "React",
-  "React Native",
-  "Expo",
-  "Express",
-  "Next.js",
-  "SQL",
+const SEGMENTS = [
+  { left: 0, width: 12.5, kind: "old" },
+  { left: 12.5, width: 18.75, kind: "old" },
+  { left: 31.25, width: 6.25, kind: "" },
+  { left: 37.5, width: 25, kind: "" },
+  { left: 62.5, width: 37.5, kind: "now" },
 ];
 
-const links = [
-  { label: "Email", href: "mailto:pcorderoe@gmail.com" },
-  { label: "GitHub", href: "https://github.com/pcorderoe" },
-  { label: "LinkedIn", href: "https://linkedin.com/in/patriciocorderoespejo" },
+const CASES = [
+  {
+    result: "Recurring revenue",
+    title: "Prime subscriptions, easycancha",
+    text: "Led and built the membership product: auto-renewal, offers, benefits and member pricing.",
+  },
+  {
+    result: "Callbacks to hexagonal",
+    title: "Platform re-architecture, easycancha",
+    text: "Moved the API to a layered DDD design, with CI/CD to new AWS clusters.",
+  },
+  {
+    result: "Critical results, in real time",
+    title: "Patient safety alerts, Tecnigen",
+    text: "Notifications and a live dashboard of critical lab values for hospitals and clinics.",
+  },
 ];
-
-function SectionTitle({ children }: { children: React.ReactNode }) {
-  return (
-    <h2 className="mb-6 font-[family-name:var(--font-geist-mono)] text-xs uppercase tracking-widest text-foreground/40">
-      {children}
-    </h2>
-  );
-}
-
-const personJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Patricio Cordero",
-  alternateName: "Patricio Cordero Espejo",
-  jobTitle: "Tech Lead & Full-Stack Engineer",
-  url: "https://pcorderoe.github.io",
-  worksFor: {
-    "@type": "Organization",
-    name: "easycancha",
-    url: "https://easycancha.com",
-  },
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Concepción",
-    addressCountry: "CL",
-  },
-  email: "mailto:pcorderoe@gmail.com",
-  sameAs: [
-    "https://github.com/pcorderoe",
-    "https://linkedin.com/in/patriciocorderoespejo",
-  ],
-  knowsAbout: [
-    "TypeScript",
-    "Node.js",
-    "React",
-    "React Native",
-    "Expo",
-    "Express",
-    "Next.js",
-  ],
-};
 
 export default function Portfolio() {
   return (
-    <main className="mx-auto max-w-2xl px-6 py-20 font-[family-name:var(--font-geist-sans)] sm:py-28">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-      />
-      {/* Hero */}
-      <header>
-        <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-          Patricio Cordero
-        </h1>
-        <p className="mt-3 font-[family-name:var(--font-geist-mono)] text-sm text-foreground/60">
-          Tech Lead · Full-Stack Engineer
-        </p>
-        <p className="mt-8 max-w-xl text-balance text-lg leading-relaxed text-foreground/80">
-          I build products end to end and lead engineering teams. Based in
-          Concepción, Chile — currently Tech Lead at easycancha, with 14+ years
-          shipping software for startups and enterprises.
-        </p>
-      </header>
+    <>
+      <div className="wrap">
+        <header className="nav">
+          <a className="brand" href="/" aria-label="Patricio Cordero, home">
+            <Logo />
+          </a>
+          <nav>
+            <a href="#work">Work</a>
+            <a href="#experience">Experience</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </header>
 
-      {/* Experience */}
-      <section className="mt-20">
-        <SectionTitle>Experience</SectionTitle>
-        <ul className="flex flex-col gap-5">
-          {experience.map((job) => (
-            <li
-              key={job.company}
-              className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
-            >
-              <div className="min-w-0">
-                <span className="font-medium">{job.role}</span>{" "}
-                {job.href ? (
-                  <a
-                    href={job.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-foreground/50 underline-offset-4 hover:text-foreground hover:underline"
-                  >
-                    · {job.company} ↗
-                  </a>
-                ) : (
-                  <span className="text-foreground/50">· {job.company}</span>
-                )}
-                {job.note && (
-                  <span className="text-foreground/40"> ({job.note})</span>
-                )}
-              </div>
-              <span className="shrink-0 font-[family-name:var(--font-geist-mono)] text-sm text-foreground/40">
-                {job.period}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* Stack */}
-      <section className="mt-20">
-        <SectionTitle>Stack</SectionTitle>
-        <ul className="flex flex-wrap gap-2">
-          {stack.map((tech) => (
-            <li
-              key={tech}
-              className="rounded-full border border-foreground/15 px-3 py-1 font-[family-name:var(--font-geist-mono)] text-sm text-foreground/70"
-            >
-              {tech}
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* Contact */}
-      <footer className="mt-20 border-t border-foreground/10 pt-8">
-        <SectionTitle>Contact</SectionTitle>
-        <ul className="flex flex-wrap gap-x-6 gap-y-2">
-          {links.map((link) => (
-            <li key={link.label}>
-              <a
-                href={link.href}
-                target={link.href.startsWith("http") ? "_blank" : undefined}
-                rel="noopener noreferrer"
-                className="text-foreground/70 underline-offset-4 hover:text-foreground hover:underline"
-              >
-                {link.label}
+        <div className="hero">
+          <div className="hero-copy">
+            <h1>I turn complex problems into reliable software.</h1>
+            <div className="actions">
+              <a className="btn solid" href={`mailto:${EMAIL}`}>
+                Email me
               </a>
+              <a className="btn line" href={LINKEDIN} target="_blank" rel="noopener">
+                View LinkedIn
+              </a>
+            </div>
+            <p className="loc">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" />
+                <circle cx="12" cy="9.5" r="2.5" />
+              </svg>
+              Concepción, Chile
+              <LocalTime />
+            </p>
+          </div>
+          <AskDemo />
+        </div>
+      </div>
+
+      <section className="about" id="about">
+        <div className="wrap about-grid">
+          <div className="photo">
+            <Image src="/patricio.jpg" alt="Patricio Cordero" width={220} height={220} priority />
+          </div>
+          <div className="about-text">
+            <h2>Hi, I&apos;m Patricio Cordero.</h2>
+            <p>
+              I&apos;m a Tech Lead and Senior Software Engineer based in Concepción, Chile. I lead architecture and
+              product engineering at easycancha, and before that I built software for hospitals and clinics at
+              Tecnigen.
+            </p>
+            <p>I like hard problems, small teams and systems that keep working long after launch.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="args" aria-label="Why talk to me">
+        <div className="wrap">
+          <ul>
+            <li>
+              <strong>15 years</strong> building software.
             </li>
-          ))}
-        </ul>
-        <p className="mt-10 font-[family-name:var(--font-geist-mono)] text-xs text-foreground/30">
-          © {new Date().getFullYear()} Patricio Cordero
-        </p>
+            <li>
+              <strong>Leading projects</strong> since my first software job.
+            </li>
+            <li>
+              <strong>Healthcare, sports, industry.</strong> Different worlds, same rigor.
+            </li>
+            <li>
+              <strong>Idea to production,</strong> end to end.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="experience">
+        <div className="wrap">
+          <h2>Experience</h2>
+          <div className="tl">
+            <div className="tl-years" aria-hidden="true">
+              <span style={{ position: "absolute", left: 0 }}>2011</span>
+              <span style={{ position: "absolute", left: "25%" }}>2015</span>
+              <span style={{ position: "absolute", left: "56.25%" }}>2020</span>
+              <span style={{ position: "absolute", right: 0 }}>Today</span>
+            </div>
+            <div className="tl-bar" aria-hidden="true">
+              {SEGMENTS.map((s) => (
+                <div key={s.left} className={`seg ${s.kind}`} style={{ left: `${s.left}%`, width: `${s.width}%` }} />
+              ))}
+            </div>
+            <div className="tl-roles">
+              {ROLES.map((r) => (
+                <div key={r.when} className={`role${r.current ? " current" : ""}`}>
+                  <div className="when">{r.when}</div>
+                  <strong>{r.title}</strong>
+                  <span>{r.org}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="work" className="work">
+        <div className="wrap">
+          <h2>Selected work</h2>
+          <div className="cases">
+            {CASES.map((c) => (
+              <div key={c.title} className="case">
+                <div className="result">{c.result}</div>
+                <h3>{c.title}</h3>
+                <p>{c.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" className="contact">
+        <div className="wrap">
+          <h2>Have a hard problem? Let&apos;s talk.</h2>
+          <a className="email" href={`mailto:${EMAIL}`}>
+            {EMAIL}
+          </a>
+          <div className="links">
+            <a href={LINKEDIN} target="_blank" rel="noopener">
+              LinkedIn
+            </a>
+            <a href={GITHUB} target="_blank" rel="noopener">
+              GitHub
+            </a>
+          </div>
+        </div>
+        <Logo className="ghost" light="#fff" dark="#fff" />
+      </section>
+      <footer>
+        <div className="wrap">© {new Date().getFullYear()} Patricio Cordero</div>
       </footer>
-    </main>
+    </>
   );
 }
