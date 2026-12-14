@@ -171,3 +171,10 @@
     .tag { transition: none; }
     html { scroll-behavior: auto; }
   }
+
+.consent { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 50; max-width: 520px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; background: var(--ink); color: #E3E5E8; border-radius: 12px; padding: 12px 12px 12px 18px; box-shadow: 0 10px 30px -10px rgba(34,37,42,.45); font-size: 14px; }
+.consent div { display: flex; gap: 8px; flex: none; }
+.consent button { font: inherit; font-weight: 500; border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+.consent .c-no { background: transparent; color: #E3E5E8; }
+.consent .c-yes { background: var(--orange); color: #fff; }
+.consent button:focus-visible { outline: 2px solid var(--orange-light); outline-offset: 2px; }

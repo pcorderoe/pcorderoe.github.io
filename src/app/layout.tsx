@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import Analytics from "./analytics";
 
 const archivo = localFont({
   src: "./fonts/ArchivoVF.woff2",
@@ -85,6 +86,7 @@ export default function RootLayout({
         className={archivo.variable}
       >
         {children}
+        <Analytics />
       </body>
     </html>
   );
