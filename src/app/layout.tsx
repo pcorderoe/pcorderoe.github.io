@@ -62,6 +62,9 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+  verification: {
+    google: "ADdf_eLwEwXgzCfGnN9i38twrSVO4VUqjZk3QtdjjL4",
+  },
   icons: {
     icon: [
       { url: "/favicon.svg", type: "image/svg+xml" },
