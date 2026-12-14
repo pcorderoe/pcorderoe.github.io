@@ -44,11 +44,13 @@ export const metadata: Metadata = {
     siteName: "Patricio Cordero",
     title,
     description,
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Patricio Cordero, I turn complex problems into reliable software" }],
   },
   twitter: {
     card: "summary_large_image",
     title,
     description,
+    images: ["/og.png"],
   },
   robots: {
     index: true,

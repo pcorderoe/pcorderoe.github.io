@@ -1,0 +1,20 @@
+# Patricio Cordero
+
+> Tech Lead and Senior Software Engineer based in Concepción, Chile, with 15 years building software. I turn complex problems into reliable software, and lead the teams that build it.
+
+## About
+- Current role: Tech Lead at easycancha (2021 to today). Leads architecture and product engineering.
+- Previously: Software Engineer at Tecnigen (2017 to 2021), software for hospitals and clinics.
+- Earlier: Fullstack Developer at International Quality Systems, IT Coordinator at Grupo MCV, Project Lead at Aeurus.
+- Education: Computer and Information Engineering, Instituto Profesional Virginio Gómez.
+
+## Selected work
+- Prime subscriptions (easycancha): led and built the membership product, with auto-renewal, offers, benefits and member pricing.
+- Platform re-architecture (easycancha): moved the API from callbacks to a layered DDD and hexagonal design, with CI/CD to new AWS clusters for staging and production.
+- Patient safety alerts (Tecnigen): notifications and a live dashboard of critical lab values for hospitals and clinics.
+
+## Contact
+- Website: https://espejozen.cl
+- Email: patricio@espejozen.cl
+- LinkedIn: https://www.linkedin.com/in/patriciocorderoespejo/
+- GitHub: https://github.com/pcorderoe

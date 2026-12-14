@@ -23,6 +23,37 @@ const SEGMENTS = [
   { left: 62.5, width: 37.5, kind: "now" },
 ];
 
+const PERSON = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Patricio Cordero Espejo",
+  alternateName: "Patricio Cordero",
+  url: "https://espejozen.cl",
+  image: "https://espejozen.cl/patricio.jpg",
+  email: "mailto:patricio@espejozen.cl",
+  jobTitle: "Tech Lead and Senior Software Engineer",
+  description:
+    "Tech Lead and Senior Software Engineer with 15 years building software. Leads architecture and product engineering; previously built software for hospitals and clinics.",
+  address: { "@type": "PostalAddress", addressLocality: "Concepción", addressRegion: "Biobío", addressCountry: "CL" },
+  worksFor: { "@type": "Organization", name: "easycancha", url: "https://www.easycancha.com" },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Instituto Profesional Virginio Gómez" },
+  knowsAbout: [
+    "Software architecture",
+    "Technical leadership",
+    "Domain-driven design",
+    "Hexagonal architecture",
+    "CI/CD",
+    "AWS",
+    "TypeScript",
+    "Node.js",
+    "React",
+    "React Native",
+    ".NET",
+    "Healthcare software",
+  ],
+  sameAs: [LINKEDIN, GITHUB],
+};
+
 const CASES = [
   {
     result: "Recurring revenue",
@@ -44,6 +75,7 @@ const CASES = [
 export default function Portfolio() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON) }} />
       <div className="wrap">
         <header className="nav">
           <a className="brand" href="/" aria-label="Patricio Cordero, home">
