@@ -2,6 +2,7 @@ import Image from "next/image";
 import AskDemo from "./ask-demo";
 import LocalTime from "./local-time";
 import Logo from "./logo";
+import Zero from "./projects/chillka/zero";
 
 const EMAIL = "patricio@espejozen.cl";
 const LINKEDIN = "https://www.linkedin.com/in/patriciocorderoespejo/";
@@ -188,6 +189,14 @@ export default function Portfolio() {
               </div>
             ))}
           </div>
+          <a className="own" href="/projects/chillka">
+            <Zero tile />
+            <div>
+              <h3>Chillka</h3>
+              <p>A personal project: an email client for the terminal, designed around getting every account to zero.</p>
+            </div>
+            <span className="more">Try it in your browser</span>
+          </a>
         </div>
       </section>
 

@@ -13,6 +13,9 @@
 - Platform re-architecture (easycancha): moved the API from callbacks to a layered DDD and hexagonal design, with CI/CD to new AWS clusters for staging and production.
 - Patient safety alerts (Tecnigen): notifications and a live dashboard of critical lab values for hospitals and clinics.
 
+## Personal projects
+- Chillka (https://espejozen.cl/projects/chillka): an email client for macOS that runs in the terminal, designed around inbox zero. Rust, SQLite, IMAP and SMTP. Product and design by Patricio, code written with AI.
+
 ## Contact
 - Website: https://espejozen.cl
 - Email: patricio@espejozen.cl
