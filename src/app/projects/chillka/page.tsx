@@ -91,8 +91,8 @@ export default function Chillka() {
           <div className="wrap">
             <InboxDemo />
             <p className="ck-note">
-              Try it: empty this inbox with the buttons<span className="keys-tip">, or click it and use the keys</span>.
-              These are sample emails.
+              This is a simulator with sample emails: empty it with the options at the bottom<span className="keys-tip">, or click it and use the keys</span>. The
+              real Chillka runs in your Mac&apos;s terminal, not in the browser.
             </p>
           </div>
         </div>

@@ -10,7 +10,10 @@ describe('Chillka', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Following');
     for (const key of ['e', 'z', 'e', 'e']) fireEvent.keyDown(inbox, { key });
     expect(screen.getByText('Nothing pending')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /^work/i }));
+    expect(screen.queryByText('Nothing pending')).not.toBeInTheDocument();
     fireEvent.keyDown(inbox, { key: 'u' });
+    expect(screen.getByRole('button', { name: 'home 1' })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.queryByText('Nothing pending')).not.toBeInTheDocument();
   });
 });

@@ -195,7 +195,7 @@ export default function Portfolio() {
               <h3>Chillka</h3>
               <p>A personal project: an email client for the terminal, designed around getting every account to zero.</p>
             </div>
-            <span className="more">Try it in your browser</span>
+            <span className="more">See the project</span>
           </a>
         </div>
       </section>
